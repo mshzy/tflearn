@@ -166,7 +166,7 @@ def get_inputs_placeholder_by_name(name):
     vars = tf.get_collection(tf.GraphKeys.INPUTS)
     tflearn_name = name + '/X:0'
     if len(vars) == 0:
-        raise Exception("The collection `tf.GraphKeys.INPUTS` is empty! "
+        raise RuntimeError("The collection `tf.GraphKeys.INPUTS` is empty! "
                         "Cannot retrieve placeholder. In case placeholder was "
                         "defined outside TFLearn `input_data` layer, please "
                         "add it to that collection.")
@@ -185,7 +185,7 @@ def get_targets_placeholder_by_name(name):
     vars = tf.get_collection(tf.GraphKeys.TARGETS)
     tflearn_name = name + '/Y:0'
     if len(vars) == 0:
-        raise Exception("The collection `tf.GraphKeys.INPUTS` is empty! "
+        raise RuntimeError("The collection `tf.GraphKeys.INPUTS` is empty! "
                         "Cannot retrieve placeholder. In case placeholder was "
                         "defined outside TFLearn `input_data` layer, please "
                         "add it to that collection.")

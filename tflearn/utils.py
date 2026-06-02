@@ -23,7 +23,7 @@ def get_from_module(identifier, module_params, module_name, instantiate=False, k
         if not res:
             res = module_params.get(identifier.lower())
             if not res:
-                raise Exception('Invalid ' + str(module_name) + ': ' + str(identifier))
+                raise RuntimeError('Invalid ' + str(module_name) + ': ' + str(identifier))
         if instantiate and not kwargs:
             return res()
         elif instantiate and kwargs:
@@ -53,7 +53,7 @@ def get_layer_by_name(name_or_scope):
     # Track output tensor.
     c = tf.get_collection(tf.GraphKeys.LAYER_TENSOR + '/' + name_or_scope)
     if len(c) == 0:
-        raise Exception("No layer found for this name.")
+        raise RuntimeError("No layer found for this name.")
     if len(c) > 1:
         return c
     return c[0]
@@ -66,7 +66,7 @@ def get_incoming_shape(incoming):
     elif type(incoming) in [np.array, np.ndarray, list, tuple]:
         return np.shape(incoming)
     else:
-        raise Exception("Invalid incoming layer.")
+        raise RuntimeError("Invalid incoming layer.")
 
 
 def get_tensor_parents_placeholders(tensor):
@@ -284,7 +284,7 @@ def feed_dict_builder(X, Y, net_inputs, net_targets):
                                          "feeded. Please verify number of "
                                          "inputs and data provided match.")
                     elif len(X) != len(net_inputs):
-                        raise Exception(str(len(X)) + " inputs feeded, " +
+                        raise RuntimeError(str(len(X)) + " inputs feeded, " +
                                         "but expected: " + str(len(net_inputs)) +
                                         ". If you are using notebooks, please "
                                         "make sure that you didn't run graph "
@@ -307,7 +307,7 @@ def feed_dict_builder(X, Y, net_inputs, net_targets):
                 else:  # Else retrieve placeholder with its name
                     var = vs.get_inputs_placeholder_by_name(key)
                     if var is None:
-                        raise Exception("Feed dict asks for variable named '%s' but no "
+                        raise RuntimeError("Feed dict asks for variable named '%s' but no "
                                         "such variable is known to exist" % key)
                     feed_dict[var] = val
 
@@ -326,7 +326,7 @@ def feed_dict_builder(X, Y, net_inputs, net_targets):
                                          "feeded. Please verify number of outputs "
                                          "and data provided match.")
                     elif len(Y) != len(net_targets):
-                        raise Exception(str(len(Y)) + " outputs feeded, "
+                        raise RuntimeError(str(len(Y)) + " outputs feeded, "
                                                       "but expected: " + str(len(net_targets)))
                 except Exception:
                     # skip verif
@@ -344,7 +344,7 @@ def feed_dict_builder(X, Y, net_inputs, net_targets):
                 else:  # Else retrieve placeholder with its name
                     var = vs.get_targets_placeholder_by_name(key)
                     if var is None:
-                        raise Exception("Feed dict asks for variable named '%s' but no "
+                        raise RuntimeError("Feed dict asks for variable named '%s' but no "
                                         "such variable is known to exist" % key)
                     feed_dict[var] = val
 
@@ -398,10 +398,10 @@ def autoformat_kernel_2d(strides):
         elif len(strides) == 4:
             return [strides[0], strides[1], strides[2], strides[3]]
         else:
-            raise Exception("strides length error: " + str(len(strides))
+            raise RuntimeError("strides length error: " + str(len(strides))
                             + ", only a length of 2 or 4 is supported.")
     else:
-        raise Exception("strides format error: " + str(type(strides)))
+        raise RuntimeError("strides format error: " + str(type(strides)))
 
 
 # Auto format filter size
@@ -413,10 +413,10 @@ def autoformat_filter_conv2d(fsize, in_depth, out_depth):
         if len(fsize) == 2:
             return [fsize[0], fsize[1], in_depth, out_depth]
         else:
-            raise Exception("filter length error: " + str(len(fsize))
+            raise RuntimeError("filter length error: " + str(len(fsize))
                             + ", only a length of 2 is supported.")
     else:
-        raise Exception("filter format error: " + str(type(fsize)))
+        raise RuntimeError("filter format error: " + str(type(fsize)))
 
 
 # Auto format padding
@@ -424,7 +424,7 @@ def autoformat_padding(padding):
     if padding in ['same', 'SAME', 'valid', 'VALID']:
         return str.upper(padding)
     else:
-        raise Exception("Unknown padding! Accepted values: 'same', 'valid'.")
+        raise RuntimeError("Unknown padding! Accepted values: 'same', 'valid'.")
 
 
 # Auto format filter size
@@ -436,10 +436,10 @@ def autoformat_filter_conv3d(fsize, in_depth, out_depth):
         if len(fsize) == 3:
             return [fsize[0], fsize[1],fsize[2], in_depth, out_depth]
         else:
-            raise Exception("filter length error: " + str(len(fsize))
+            raise RuntimeError("filter length error: " + str(len(fsize))
                             + ", only a length of 3 is supported.")
     else:
-        raise Exception("filter format error: " + str(type(fsize)))
+        raise RuntimeError("filter format error: " + str(type(fsize)))
 
 
 # Auto format stride for 3d convolution
@@ -453,10 +453,10 @@ def autoformat_stride_3d(strides):
             assert strides[0] == strides[4] == 1, "Must have strides[0] = strides[4] = 1"
             return [strides[0], strides[1], strides[2], strides[3], strides[4]]
         else:
-            raise Exception("strides length error: " + str(len(strides))
+            raise RuntimeError("strides length error: " + str(len(strides))
                             + ", only a length of 3 or 5 is supported.")
     else:
-        raise Exception("strides format error: " + str(type(strides)))
+        raise RuntimeError("strides format error: " + str(type(strides)))
 
 
 # Auto format kernel for 3d convolution
@@ -470,10 +470,10 @@ def autoformat_kernel_3d(kernel):
             assert kernel[0] == kernel[4] == 1, "Must have kernel_size[0] = kernel_size[4] = 1"
             return [kernel[0], kernel[1], kernel[2], kernel[3], kernel[4]]
         else:
-            raise Exception("kernel length error: " + str(len(kernel))
+            raise RuntimeError("kernel length error: " + str(len(kernel))
                             + ", only a length of 3 or 5 is supported.")
     else:
-        raise Exception("kernel format error: " + str(type(kernel)))
+        raise RuntimeError("kernel format error: " + str(type(kernel)))
 
 
 def repeat(inputs, repetitions, layer, *args, **kwargs):
@@ -570,12 +570,12 @@ def prepare_X(X, target_ndim, max_dim=None, min_dim=None, debug_msg="Data"):
             try:
                 X = np.expand_dims(X, axis=0)
             except Exception:
-                raise Exception(debug_msg + " shape mismatch (too few dimensions).")
+                raise RuntimeError(debug_msg + " shape mismatch (too few dimensions).")
     elif X_ndim > target_ndim:
         for i in range(X_ndim - target_ndim):
             try:
                 X = np.reshape(X, newshape=np.shape(X)[:-1])
             except Exception:
-                raise Exception(debug_msg +  " shape mismatch (too many dimensions).")
+                raise RuntimeError(debug_msg +  " shape mismatch (too many dimensions).")
     return X, X_ndim
 

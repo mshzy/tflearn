@@ -56,7 +56,7 @@ class Metric(object):
 
         """
         if not self.built:
-            raise Exception("Metric class Tensor hasn't be built. 'build' "
+            raise RuntimeError("Metric class Tensor hasn't be built. 'build' "
                             "method must be invoked before using 'get_tensor'.")
         return self.tensor
 
@@ -396,7 +396,7 @@ def weighted_r2_op(predictions, targets, inputs):
         if hasattr(inputs, '__len__'):
             inputs = tf.add_n(inputs)
         if inputs.get_shape().as_list() != targets.get_shape().as_list():
-            raise Exception("Weighted R2 metric requires Inputs and Targets to "
+            raise RuntimeError("Weighted R2 metric requires Inputs and Targets to "
                             "have same shape.")
         a = tf.reduce_sum(tf.square(predictions - inputs))
         b = tf.reduce_sum(tf.square(targets - inputs))

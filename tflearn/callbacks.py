@@ -85,7 +85,7 @@ class ChainCallback(Callback):
 
     def add(self, callback):
         if not isinstance(callback, Callback):
-            raise Exception(str(callback) + " is an invalid Callback object")
+            raise RuntimeError(str(callback) + " is an invalid Callback object")
 
         self.callbacks.append(callback)
 

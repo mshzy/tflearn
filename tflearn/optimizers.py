@@ -125,7 +125,7 @@ class SGD(Optimizer):
         self.built = True
         if self.has_decay:
             if not step_tensor:
-                raise Exception("Learning rate decay but no step_tensor "
+                raise RuntimeError("Learning rate decay but no step_tensor "
                                 "provided.")
             self.learning_rate = tf.train.exponential_decay(
                 self.learning_rate, step_tensor,
@@ -293,7 +293,7 @@ class Momentum(Optimizer):
         self.built = True
         if self.has_decay:
             if not step_tensor:
-                raise Exception("Learning rate decay but no step_tensor "
+                raise RuntimeError("Learning rate decay but no step_tensor "
                                 "provided.")
             self.learning_rate = tf.train.exponential_decay(
                 self.learning_rate, step_tensor,
@@ -552,7 +552,7 @@ class Nesterov(Optimizer):
         self.built = True
         if self.has_decay:
             if not step_tensor:
-                raise Exception("Learning rate decay but no step_tensor "
+                raise RuntimeError("Learning rate decay but no step_tensor "
                                 "provided.")
             self.learning_rate = tf.train.exponential_decay(
                 self.learning_rate, step_tensor,

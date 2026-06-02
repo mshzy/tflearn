@@ -38,7 +38,7 @@ def get_summary(stype, tag, value=None, collection_key=None,
 
     if not summ:
         if value is None:
-            raise Exception("Summary doesn't exist, a value must be "
+            raise RuntimeError("Summary doesn't exist, a value must be "
                             "specified to initialize it.")
         if stype == "histogram":
             summ = tf.summary.histogram(tag, value)
